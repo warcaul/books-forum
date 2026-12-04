@@ -23,7 +23,7 @@ function MyBooksPage() {
                 sx={{ mb: 3, justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 2 }}
             >
                 <Typography variant="h4" component="h1">
-                    Books
+                    My books
                 </Typography>
                 <PostBookButton />
             </Stack>
