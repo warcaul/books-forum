@@ -8,9 +8,12 @@ import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Box from '@mui/material/Box';
 import MenuBookIcon from '@mui/icons-material/MenuBook';
+import { useAuth } from '../hooks/useAuth.js';
 import BookOwnerActions from './BookOwnerActions.jsx';
+import ReadingListToggle from './ReadingListToggle.jsx';
 
 function BookCard({ book }) {
+    const { isAuthenticated } = useAuth();
     const postedOn = new Date(book.createdAt).toLocaleDateString();
 
     return (
@@ -82,10 +85,15 @@ function BookCard({ book }) {
             </CardActionArea>
 
             {/* Outside the link: buttons inside a link would be invalid HTML */}
-            <BookOwnerActions
-                book={book}
-                sx={{ px: 1, py: 1, borderTop: 1, borderColor: 'divider' }}
-            />
+            {isAuthenticated && (
+                <Stack
+                    direction="row"
+                    sx={{ px: 1, py: 0.5, borderTop: 1, borderColor: 'divider', alignItems: 'center', justifyContent: 'space-between' }}
+                >
+                    <ReadingListToggle bookId={book._id} />
+                    <BookOwnerActions book={book} />
+                </Stack>
+            )}
         </Card>
     );
 }
