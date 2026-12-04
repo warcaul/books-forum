@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import { connectDB } from './db/connect.js';
+import usersRouter from './api/users/usersRouter.js';
 
 const app = express();
 const port = process.env.PORT || 8080;
@@ -15,6 +16,9 @@ app.get('/api/health', (req, res) => {
     res.status(200).json({ status: 'ok' });
 });
 
+// Routes
+app.use('/api/users', usersRouter);
+
 // Unknown routes
 app.use((req, res) => {
     res.status(404).json({ msg: 'Route not found' });
@@ -23,11 +27,25 @@ app.use((req, res) => {
 // Error handler - must have 4 parameters so Express recognises it
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
+    // Mongoose validation failed, e.g. username too short
+    if (err.name === 'ValidationError') {
+        const msg = Object.values(err.errors).map(e => e.message).join(' ');
+        return res.status(400).json({ success: false, msg });
+    }
+    // Invalid MongoDB id in the URL
+    if (err.name === 'CastError') {
+        return res.status(400).json({ success: false, msg: `Invalid ${err.path}: ${err.value}` });
+    }
+    // Duplicate value on a unique field
+    if (err.code === 11000) {
+        return res.status(409).json({ success: false, msg: 'That value already exists.' });
+    }
+
     console.error(err);
     if (process.env.NODE_ENV === 'production') {
-        return res.status(500).json({ msg: 'Something went wrong!' });
+        return res.status(500).json({ success: false, msg: 'Something went wrong!' });
     }
-    res.status(500).json({ msg: err.message, stack: err.stack });
+    res.status(500).json({ success: false, msg: err.message, stack: err.stack });
 });
 
 await connectDB();
