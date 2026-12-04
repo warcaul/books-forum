@@ -5,6 +5,7 @@ import { connectDB } from './db/connect.js';
 import usersRouter from './api/users/usersRouter.js';
 import booksRouter from './api/books/booksRouter.js';
 import readingListRouter from './api/readingList/readingListRouter.js';
+import reviewsRouter from './api/reviews/reviewsRouter.js';
 
 const app = express();
 const port = process.env.PORT || 8080;
@@ -22,6 +23,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/users', usersRouter);
 // Must come before booksRouter, otherwise /api/books/list would match /api/books/:id
 app.use('/api/books/list', readingListRouter);
+app.use('/api/books/:bookId/reviews', reviewsRouter);
 app.use('/api/books', booksRouter);
 
 // Unknown routes
