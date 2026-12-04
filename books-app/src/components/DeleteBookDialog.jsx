@@ -8,14 +8,18 @@ import Button from '@mui/material/Button';
 import Alert from '@mui/material/Alert';
 import { deleteBook } from '../api/booksApi.js';
 
-function DeleteBookDialog({ book, onClose }) {
+// onDeleted (optional) runs after a successful delete, e.g. to leave the book's page
+function DeleteBookDialog({ book, onClose, onDeleted }) {
     const queryClient = useQueryClient();
 
     const mutation = useMutation({
         mutationFn: () => deleteBook(book._id),
         onSuccess: () => {
+            // Forget the deleted book's own cache entry, then refresh the lists
+            queryClient.removeQueries({ queryKey: ['books', 'detail', book._id] });
             queryClient.invalidateQueries({ queryKey: ['books'] });
             onClose();
+            onDeleted?.();
         }
     });
 
