@@ -22,8 +22,12 @@ function SiteHeader() {
     // Links shown to everyone / only when logged in
     const links = [
         { label: 'Books', to: '/' },
-        ...(isAuthenticated ? [{ label: 'My books', to: '/my-books' }] : [])
-    ];
+        ...(isAuthenticated
+            ? [
+                { label: 'My books', to: '/my-books' },
+                { label: 'Reading list', to: '/reading-list' }
+            ]
+            : [])];
 
     const closeMenu = () => setMenuAnchor(null);
 
