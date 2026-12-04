@@ -27,7 +27,7 @@ UserSchema.methods.comparePassword = function (password) {
 };
 
 UserSchema.statics.findByUsername = function (username) {
-    return this.findOne({ username: username.toLowerCase() });
+    return this.findOne({ username: String(username).toLowerCase() });
 };
 
 // Never include the password hash when a user is sent as JSON
