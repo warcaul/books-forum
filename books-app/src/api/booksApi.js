@@ -46,7 +46,11 @@ export const getCurrentUser = () =>
 
 // ---------- Books ----------
 
-export const getBooks = () => request('/books');
+// genre is optional: getBooks() = all books, getBooks('Fantasy') = only fantasy
+export const getBooks = (genre) => {
+    const query = genre ? `?genre=${encodeURIComponent(genre)}` : '';
+    return request(`/books${query}`);
+};
 
 export const getMyBooks = () => request('/books/mine', { auth: true });
 
