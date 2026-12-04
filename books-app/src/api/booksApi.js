@@ -64,3 +64,16 @@ export const updateBook = (id, changes) =>
 
 export const deleteBook = (id) =>
     request(`/books/${id}`, { method: 'DELETE', auth: true });
+
+// ---------- Reading list (all need a logged-in user) ----------
+
+export const getReadingList = () => request('/books/list', { auth: true });
+
+export const addToReadingList = (bookId, status) =>
+    request('/books/list', { method: 'POST', body: { bookId, status }, auth: true });
+
+export const updateReadingStatus = (bookId, status) =>
+    request(`/books/list/${bookId}`, { method: 'PUT', body: { status }, auth: true });
+
+export const removeFromReadingList = (bookId) =>
+    request(`/books/list/${bookId}`, { method: 'DELETE', auth: true });
