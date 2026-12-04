@@ -6,6 +6,7 @@ import LoginPage from './pages/LoginPage.jsx';
 import SignupPage from './pages/SignupPage.jsx';
 import MyBooksPage from './pages/MyBooksPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
+import BookDetailsPage from './pages/BookDetailsPage.jsx';
 
 function App() {
     return (
@@ -13,6 +14,7 @@ function App() {
             <Route element={<Layout />}>
                 {/* Public pages */}
                 <Route path="/" element={<HomePage />} />
+                <Route path="/books/:id" element={<BookDetailsPage />} />
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/signup" element={<SignupPage />} />
 
