@@ -1,0 +1,45 @@
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080/api';
+
+// Shared helper for every API call.
+// - adds JSON + Authorization headers
+// - throws an Error with the API's "msg" when the response is not OK
+async function request(path, { method = 'GET', body, auth = false } = {}) {
+    const headers = {};
+    if (body) headers['Content-Type'] = 'application/json';
+    if (auth) {
+        const token = localStorage.getItem('token');
+        if (token) headers.Authorization = token;
+    }
+
+    let response;
+    try {
+        response = await fetch(`${API_URL}${path}`, {
+            method,
+            headers,
+            body: body ? JSON.stringify(body) : undefined
+        });
+    } catch {
+        throw new Error('Could not reach the server. Please try again later.');
+    }
+
+    if (response.status === 204) return null;
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+        const error = new Error(data.msg || `Request failed (${response.status})`);
+        error.status = response.status;
+        throw error;
+    }
+    return data;
+}
+
+// ---------- Users ----------
+
+export const login = (username, password) =>
+    request('/users/login', { method: 'POST', body: { username, password } });
+
+export const signup = (username, password) =>
+    request('/users/register', { method: 'POST', body: { username, password } });
+
+export const getCurrentUser = () =>
+    request('/users/me', { auth: true });

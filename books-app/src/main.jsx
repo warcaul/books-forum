@@ -5,13 +5,16 @@ import { ThemeProvider } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import theme from './theme.js';
 import App from './App.jsx';
+import { AuthProvider } from './contexts/AuthProvider.jsx';
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>
         <BrowserRouter>
             <ThemeProvider theme={theme}>
                 <CssBaseline />
-                <App />
+                <AuthProvider>
+                    <App />
+                </AuthProvider>
             </ThemeProvider>
         </BrowserRouter>
     </StrictMode>
