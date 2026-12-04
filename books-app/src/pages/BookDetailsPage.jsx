@@ -11,6 +11,7 @@ import MenuBookIcon from '@mui/icons-material/MenuBook';
 import { getBook } from '../api/booksApi.js';
 import QueryState from '../components/QueryState.jsx';
 import BookOwnerActions from '../components/BookOwnerActions.jsx';
+import ReadingStatusSelect from '../components/ReadingStatusSelect.jsx';
 
 function BookDetailsPage() {
     const { id } = useParams(); // the :id part of /books/:id
@@ -90,11 +91,16 @@ function BookDetailsPage() {
                                     ` · edited ${new Date(book.updatedAt).toLocaleDateString()}`}
                             </Typography>
 
-                            <BookOwnerActions
-                                book={book}
-                                onDeleted={() => navigate('/', { replace: true })}
-                                sx={{ mt: 2 }}
-                            />
+                            <Stack
+                                direction="row"
+                                sx={{ mt: 3, alignItems: 'center', flexWrap: 'wrap', gap: 2 }}
+                            >
+                                <ReadingStatusSelect bookId={book._id} />
+                                <BookOwnerActions
+                                    book={book}
+                                    onDeleted={() => navigate('/', { replace: true })}
+                                />
+                            </Stack>
                         </Box>
                     </Stack>
                 </Paper>
