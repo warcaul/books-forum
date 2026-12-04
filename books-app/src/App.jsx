@@ -7,6 +7,7 @@ import SignupPage from './pages/SignupPage.jsx';
 import MyBooksPage from './pages/MyBooksPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import BookDetailsPage from './pages/BookDetailsPage.jsx';
+import ReadingListPage from './pages/ReadingListPage.jsx';
 
 function App() {
     return (
@@ -21,6 +22,7 @@ function App() {
                 {/* Pages that need a logged-in user */}
                 <Route element={<ProtectedRoute />}>
                     <Route path="/my-books" element={<MyBooksPage />} />
+                    <Route path="/reading-list" element={<ReadingListPage />} />
                 </Route>
 
                 <Route path="*" element={<NotFoundPage />} />
