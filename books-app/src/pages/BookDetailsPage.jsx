@@ -12,6 +12,7 @@ import { getBook } from '../api/booksApi.js';
 import QueryState from '../components/QueryState.jsx';
 import BookOwnerActions from '../components/BookOwnerActions.jsx';
 import ReadingStatusSelect from '../components/ReadingStatusSelect.jsx';
+import ReviewsSection from '../components/ReviewsSection.jsx';
 
 function BookDetailsPage() {
     const { id } = useParams(); // the :id part of /books/:id
@@ -105,6 +106,8 @@ function BookDetailsPage() {
                     </Stack>
                 </Paper>
             )}
+            
+            {bookQuery.isSuccess && <ReviewsSection bookId={id} />}
         </>
     );
 }
