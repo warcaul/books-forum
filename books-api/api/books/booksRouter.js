@@ -1,6 +1,7 @@
 import express from 'express';
 import Book from './bookModel.js';
 import authenticate from '../../middleware/authenticate.js';
+import User from '../users/userModel.js';
 
 const router = express.Router();
 
@@ -78,6 +79,8 @@ router.delete('/:id', authenticate, async (req, res) => {
         return res.status(403).json({ success: false, msg: 'You can only delete books you posted.' });
     }
     await book.deleteOne();
+    // Also remove the deleted book from everyone's reading list
+    await User.updateMany({}, { $pull: { readingList: { book: book._id } } });
     res.status(204).end();
 });
 
