@@ -4,6 +4,8 @@ import { getMyBooks } from '../api/booksApi.js';
 import { useAuth } from '../hooks/useAuth.js';
 import BookList from '../components/BookList.jsx';
 import QueryState from '../components/QueryState.jsx';
+import Stack from '@mui/material/Stack';
+import PostBookButton from '../components/PostBookButton.jsx';
 
 function MyBooksPage() {
     const { user } = useAuth();
@@ -16,9 +18,15 @@ function MyBooksPage() {
 
     return (
         <>
-            <Typography variant="h4" component="h1" gutterBottom>
-                My books
-            </Typography>
+            <Stack
+                direction="row"
+                sx={{ mb: 3, justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 2 }}
+            >
+                <Typography variant="h4" component="h1">
+                    Books
+                </Typography>
+                <PostBookButton />
+            </Stack>
 
             <QueryState query={myBooksQuery} />
             {myBooksQuery.isSuccess && (

@@ -3,6 +3,8 @@ import Typography from '@mui/material/Typography';
 import { getBooks } from '../api/booksApi.js';
 import BookList from '../components/BookList.jsx';
 import QueryState from '../components/QueryState.jsx';
+import Stack from '@mui/material/Stack';
+import PostBookButton from '../components/PostBookButton.jsx';
 
 function HomePage() {
     const booksQuery = useQuery({
@@ -12,9 +14,15 @@ function HomePage() {
 
     return (
         <>
-            <Typography variant="h4" component="h1" gutterBottom>
-                Books
-            </Typography>
+            <Stack
+                direction="row"
+                sx={{ mb: 3, justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 2 }}
+            >
+                <Typography variant="h4" component="h1">
+                    Books
+                </Typography>
+                <PostBookButton />
+            </Stack>
 
             <QueryState query={booksQuery} />
             {booksQuery.isSuccess && (

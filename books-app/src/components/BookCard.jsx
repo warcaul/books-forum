@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import Card from '@mui/material/Card';
 import CardMedia from '@mui/material/CardMedia';
 import CardContent from '@mui/material/CardContent';
@@ -5,10 +6,23 @@ import Typography from '@mui/material/Typography';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Box from '@mui/material/Box';
+import CardActions from '@mui/material/CardActions';
+import Button from '@mui/material/Button';
 import MenuBookIcon from '@mui/icons-material/MenuBook';
+import EditIcon from '@mui/icons-material/Edit';
+import DeleteIcon from '@mui/icons-material/Delete';
+import { useAuth } from '../hooks/useAuth.js';
+import BookFormDialog from './BookFormDialog.jsx';
+import DeleteBookDialog from './DeleteBookDialog.jsx';
 
 function BookCard({ book }) {
+    const { user } = useAuth();
+    const [editing, setEditing] = useState(false);
+    const [deleting, setDeleting] = useState(false);
+
     const postedOn = new Date(book.createdAt).toLocaleDateString();
+    // Only the user who posted the book sees Edit / Delete (the API checks this too)
+    const isOwner = Boolean(user) && book.postedBy?._id === user.id;
 
     return (
         <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
@@ -70,6 +84,25 @@ function BookCard({ book }) {
                     {postedOn}
                 </Typography>
             </Stack>
+
+            {isOwner && (
+                <CardActions sx={{ borderTop: 1, borderColor: 'divider' }}>
+                    <Button size="small" startIcon={<EditIcon />} onClick={() => setEditing(true)}>
+                        Edit
+                    </Button>
+                    <Button
+                        size="small"
+                        color="error"
+                        startIcon={<DeleteIcon />}
+                        onClick={() => setDeleting(true)}
+                    >
+                        Delete
+                    </Button>
+                </CardActions>
+            )}
+
+            {editing && <BookFormDialog book={book} onClose={() => setEditing(false)} />}
+            {deleting && <DeleteBookDialog book={book} onClose={() => setDeleting(false)} />}
         </Card>
     );
 }

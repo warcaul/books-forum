@@ -1,0 +1,50 @@
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import Dialog from '@mui/material/Dialog';
+import DialogTitle from '@mui/material/DialogTitle';
+import DialogContent from '@mui/material/DialogContent';
+import DialogContentText from '@mui/material/DialogContentText';
+import DialogActions from '@mui/material/DialogActions';
+import Button from '@mui/material/Button';
+import Alert from '@mui/material/Alert';
+import { deleteBook } from '../api/booksApi.js';
+
+function DeleteBookDialog({ book, onClose }) {
+    const queryClient = useQueryClient();
+
+    const mutation = useMutation({
+        mutationFn: () => deleteBook(book._id),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['books'] });
+            onClose();
+        }
+    });
+
+    return (
+        <Dialog open onClose={onClose}>
+            <DialogTitle>Delete “{book.title}”?</DialogTitle>
+            <DialogContent>
+                {mutation.isError && (
+                    <Alert severity="error" sx={{ mb: 2 }}>{mutation.error.message}</Alert>
+                )}
+                <DialogContentText>
+                    This will permanently remove the book from the forum.
+                </DialogContentText>
+            </DialogContent>
+            <DialogActions sx={{ px: 3, pb: 2 }}>
+                <Button onClick={onClose} disabled={mutation.isPending}>
+                    Cancel
+                </Button>
+                <Button
+                    color="error"
+                    variant="contained"
+                    onClick={() => mutation.mutate()}
+                    disabled={mutation.isPending}
+                >
+                    {mutation.isPending ? 'Deleting…' : 'Delete'}
+                </Button>
+            </DialogActions>
+        </Dialog>
+    );
+}
+
+export default DeleteBookDialog;
