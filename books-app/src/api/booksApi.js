@@ -43,3 +43,20 @@ export const signup = (username, password) =>
 
 export const getCurrentUser = () =>
     request('/users/me', { auth: true });
+
+// ---------- Books ----------
+
+export const getBooks = () => request('/books');
+
+export const getMyBooks = () => request('/books/mine', { auth: true });
+
+export const getBook = (id) => request(`/books/${id}`);
+
+export const createBook = (book) =>
+    request('/books', { method: 'POST', body: book, auth: true });
+
+export const updateBook = (id, changes) =>
+    request(`/books/${id}`, { method: 'PUT', body: changes, auth: true });
+
+export const deleteBook = (id) =>
+    request(`/books/${id}`, { method: 'DELETE', auth: true });
