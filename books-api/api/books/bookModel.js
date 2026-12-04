@@ -25,11 +25,10 @@ const BookSchema = new mongoose.Schema({
     },
     publishedYear: {
         type: Number,
-        validate: {
-            validator: (year) =>
-                Number.isInteger(year) && year >= 1000 && year <= new Date().getFullYear(),
-            message: (props) => `${props.value} is not a valid published year`
-        }
+        // Optional field: empty is fine, otherwise it must be a sensible year
+        validator: (year) =>
+            year == null ||
+            (Number.isInteger(year) && year >= 1000 && year <= new Date().getFullYear()),
     },
     description: {
         type: String,
@@ -39,10 +38,8 @@ const BookSchema = new mongoose.Schema({
     coverUrl: {
         type: String,
         trim: true,
-        validate: {
-            validator: (url) => /^https?:\/\/.+/.test(url),
-            message: 'Cover URL must start with http:// or https://'
-        }
+        // Optional field: empty is fine, otherwise it must be an http(s) link
+        validator: (url) => !url || /^https?:\/\/.+/.test(url),
     },
     postedBy: {
         type: mongoose.Schema.Types.ObjectId,
