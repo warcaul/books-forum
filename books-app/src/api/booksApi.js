@@ -77,3 +77,16 @@ export const updateReadingStatus = (bookId, status) =>
 
 export const removeFromReadingList = (bookId) =>
     request(`/books/list/${bookId}`, { method: 'DELETE', auth: true });
+
+// ---------- Reviews ----------
+
+export const getReviews = (bookId) => request(`/books/${bookId}/reviews`);
+
+export const createReview = (bookId, review) =>
+    request(`/books/${bookId}/reviews`, { method: 'POST', body: review, auth: true });
+
+export const updateReview = (bookId, reviewId, changes) =>
+    request(`/books/${bookId}/reviews/${reviewId}`, { method: 'PUT', body: changes, auth: true });
+
+export const deleteReview = (bookId, reviewId) =>
+    request(`/books/${bookId}/reviews/${reviewId}`, { method: 'DELETE', auth: true });
