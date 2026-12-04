@@ -16,8 +16,13 @@ const pickEditable = (body = {}) => {
 };
 
 // GET /api/books - public: all books, newest first
+// Optional filter: GET /api/books?genre=Fantasy
 router.get('/', async (req, res) => {
-    const books = await Book.find()
+    const filter = {};
+    if (req.query.genre) {
+        filter.genre = String(req.query.genre);
+    }
+    const books = await Book.find(filter)
         .populate('postedBy', 'username')
         .sort({ createdAt: -1 });
     res.status(200).json(books);
