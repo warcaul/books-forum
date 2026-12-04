@@ -7,6 +7,7 @@ import CssBaseline from '@mui/material/CssBaseline';
 import theme from './theme.js';
 import { AuthProvider } from './contexts/AuthProvider.jsx';
 import App from './App.jsx';
+import { ReadingListProvider } from './contexts/ReadingListProvider.jsx';
 
 const queryClient = new QueryClient({
     defaultOptions: {
@@ -24,7 +25,9 @@ createRoot(document.getElementById('root')).render(
                 <ThemeProvider theme={theme}>
                     <CssBaseline />
                     <AuthProvider>
-                        <App />
+                        <ReadingListProvider>
+                            <App />
+                        </ReadingListProvider>
                     </AuthProvider>
                 </ThemeProvider>
             </BrowserRouter>
