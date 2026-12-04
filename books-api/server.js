@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import { connectDB } from './db/connect.js';
 import usersRouter from './api/users/usersRouter.js';
+import booksRouter from './api/books/booksRouter.js';
 
 const app = express();
 const port = process.env.PORT || 8080;
@@ -18,6 +19,7 @@ app.get('/api/health', (req, res) => {
 
 // Routes
 app.use('/api/users', usersRouter);
+app.use('/api/books', booksRouter);
 
 // Unknown routes
 app.use((req, res) => {
